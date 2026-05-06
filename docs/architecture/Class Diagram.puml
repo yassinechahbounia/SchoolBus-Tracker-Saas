@@ -1,0 +1,45 @@
+@startuml
+title Domain Model (Simplified)
+
+class User {
+  id
+  name
+  role
+}
+
+class Driver
+class Parent
+class Admin
+
+User <|-- Driver
+User <|-- Parent
+User <|-- Admin
+
+class Bus {
+  id
+  plateNumber
+}
+
+class Child {
+  id
+  name
+}
+
+class Trip {
+  id
+  status
+}
+
+class Location {
+  lat
+  lng
+  timestamp
+}
+
+Driver --> Bus
+Bus --> Trip
+Trip --> Location
+Child --> Bus
+Parent --> Child
+
+@enduml

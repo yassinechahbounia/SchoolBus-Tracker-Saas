@@ -1,0 +1,52 @@
+@startuml
+title SchoolBus Tracker - System Architecture
+package "Client Apps" {
+  [Driver App] as DriverApp
+  [Parent App] as ParentApp
+  [Admin Dashboard] as AdminApp
+}
+
+package "Backend (Cloud Functions)" {
+
+  [API Layer] as API
+  [Business Logic Layer] as Logic
+
+  [Tracking Service] as Tracking
+  [Trip Service] as Trip
+  [Notification Service] as Notif
+}
+
+package "Database" {
+  [Firestore DB] as DB
+}
+
+package "External Services" {
+  [Google Maps API] as Maps
+  [Google Routes API] as Routes
+  [Firebase Cloud Messaging] as FCM
+}
+
+' 🔥 FIX 1: All apps go through API
+DriverApp --> API : Requests (Start Trip, Send GPS)
+ParentApp --> API : Get Data
+AdminApp --> API : CRUD
+
+API --> Logic
+
+' 🔥 FIX 2: Clear service separation
+Logic --> Tracking
+Logic --> Trip
+Logic --> Notif
+
+Tracking --> DB
+Trip --> DB
+
+' 🔥 FIX 3: Notification flow clarified
+Notif --> FCM
+FCM --> ParentApp
+
+' 🔥 FIX 4: External APIs usage
+Tracking --> Routes
+ParentApp --> Maps
+
+@enduml

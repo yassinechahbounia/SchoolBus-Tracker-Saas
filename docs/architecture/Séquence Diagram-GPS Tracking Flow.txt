@@ -1,0 +1,36 @@
+@startuml
+title GPS Tracking Flow (Improved)
+
+actor Driver
+participant "Driver App" as App
+participant "API Layer" as API
+participant "Tracking Service" as Tracking
+database "Firestore DB" as DB
+participant "Realtime System" as RT
+participant "Parent App" as Parent
+
+Driver -> App : Start Trip
+
+App -> API : Send GPS (lat, lng)
+
+alt Driver not authenticated
+  API -> App : Reject (401 Unauthorized)
+end
+
+alt Trip not active
+  API -> App : Reject (Trip not active)
+end
+
+API -> Tracking : processLocation()
+
+Tracking -> DB : Save location
+
+alt DB failure
+  Tracking -> Tracking : Retry (max 3)
+end
+
+Tracking -> RT : Publish location
+
+RT -> Parent : Update map (real-time)
+
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+title Notification & Smart Logic Flow (Improved)
+
+participant "Tracking Service" as Tracking
+participant "Geofencing Engine" as Geo
+participant "Notification Service" as Notif
+participant "Firebase Cloud Messaging" as FCM
+participant "Parent App" as Parent
+
+Tracking -> Geo : checkProximity()
+
+alt Bus قريب (<500m)
+  Geo -> Notif : triggerNotification()
+
+  Notif -> FCM : Send "Bus is near"
+
+  alt FCM failure
+    Notif -> Notif : Retry (max 3)
+  end
+
+  FCM -> Parent : Push Notification
+end
+
+@enduml

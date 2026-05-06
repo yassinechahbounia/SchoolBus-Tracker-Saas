@@ -1,0 +1,63 @@
+@startuml
+title SchoolBus Tracker - Deployment Architecture
+
+node "User Devices" {
+  component "Driver App (Flutter)"
+  component "Parent App (Flutter)"
+}
+
+node "Web" {
+  component "Admin Dashboard (Flutter Web)"
+}
+
+cloud "Google Cloud / Firebase" {
+
+  node "API & Logic Layer (Cloud Functions)" {
+    component "API Endpoints"
+    component "Business Logic"
+  }
+
+  node "Core Services" {
+    component "Firebase Auth"
+    component "Firestore DB"
+    component "Firebase Cloud Messaging"
+  }
+
+  node "Smart Logic Layer (Future Scaling)" {
+    component "Geofencing Engine"
+    component "ETA Engine"
+    component "Route Validation Engine"
+    component "Notification Engine"
+  }
+
+}
+
+cloud "External APIs" {
+  component "Google Maps API"
+  component "Google Routes API"
+}
+
+'  FIX 1: No direct DB access from apps
+"Driver App (Flutter)" --> "API Endpoints"
+"Parent App (Flutter)" --> "API Endpoints"
+"Admin Dashboard (Flutter Web)" --> "API Endpoints"
+
+"API Endpoints" --> "Business Logic"
+"Business Logic" --> "Firestore DB"
+
+"Driver App (Flutter)" --> "Firebase Auth"
+"Parent App (Flutter)" --> "Firebase Auth"
+
+"Business Logic" --> "Firebase Cloud Messaging"
+"Firebase Cloud Messaging" --> "Parent App (Flutter)"
+
+"Business Logic" --> "Geofencing Engine"
+"Business Logic" --> "ETA Engine"
+"Business Logic" --> "Route Validation Engine"
+
+"ETA Engine" --> "Google Routes API"
+"Route Validation Engine" --> "Google Routes API"
+
+"Parent App (Flutter)" --> "Google Maps API"
+
+@enduml
