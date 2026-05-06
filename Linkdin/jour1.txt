@@ -1,0 +1,7 @@
+🚀 Started building a real-time SaaS: SchoolBus Tracker
+
+Designed full system architecture
+Built real-time tracking system design
+Working on a scalable cloud-based solution
+
+Next step: Backend implementation
